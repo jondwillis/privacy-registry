@@ -1,0 +1,37 @@
+# Domain → company slug mapping for email-based discovery.
+# Used by the discovery-scanner agent to match sender domains against the registry.
+#
+# A domain maps to a single company slug. Parent/child relationships (e.g., WhatsApp
+# belongs to Meta) should be represented by pointing both to the appropriate slug.
+# Subdomain matching is handled by the plugin: a sender like "newsletter@mail.spokeo.com"
+# matches both "mail.spokeo.com" and "spokeo.com" (suffix match).
+
+# --- Data brokers ---
+spokeo.com: spokeo
+email.spokeo.com: spokeo
+whitepages.com: whitepages
+email.whitepages.com: whitepages
+beenverified.com: beenverified
+
+# --- Services ---
+google.com: google
+accounts.google.com: google
+googlemail.com: google
+youtube.com: google
+gmail.com: google
+
+facebook.com: meta
+facebookmail.com: meta
+instagram.com: meta
+mail.instagram.com: meta
+threads.net: meta
+meta.com: meta
+messenger.com: meta
+whatsapp.com: meta
+
+amazon.com: amazon
+marketplace.amazon.com: amazon
+amazonses.com: amazon
+audible.com: amazon
+ring.com: amazon
+wholefoodsmarket.com: amazon

@@ -1,0 +1,59 @@
+name: Google
+slug: google
+category: service
+verified_date: 2026-04-14
+
+contact_methods:
+  - type: api
+    documentation_url: https://takeout.google.com/
+    auth_type: oauth
+    notes: >
+      Google Takeout is the primary data portability mechanism. Covers most
+      Google services (Gmail, Drive, YouTube, Photos, etc.). Takes hours to
+      days to prepare; delivered as download link.
+  - type: web-form
+    url: https://myaccount.google.com/deleteaccount
+    auth_required: true
+    captcha: unlikely
+    notes: >
+      Full account deletion requires logging in. For partial deletion (e.g.,
+      just YouTube history), use https://myactivity.google.com/.
+  - type: web-form
+    url: https://support.google.com/policies/troubleshooter/9354851
+    auth_required: false
+    captcha: unknown
+    notes: >
+      CCPA-specific request form for California residents who do not have a
+      Google account or cannot log in.
+
+domains:
+  - google.com
+  - accounts.google.com
+  - no-reply@accounts.google.com
+  - googlemail.com
+  - youtube.com
+  - gmail.com
+
+privacy_policy_url: https://policies.google.com/privacy
+
+laws_applicable:
+  - ccpa
+  - gdpr
+  - lgpd
+  - pipeda
+
+supported_rights:
+  - delete
+  - do-not-sell
+  - access
+  - portability
+  - correct
+
+headquarters_country: US
+
+aliases:
+  - Alphabet
+  - Google LLC
+
+# Google's parent is Alphabet but Google handles most consumer data directly
+# so we don't set parent_company here.

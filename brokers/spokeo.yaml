@@ -1,0 +1,37 @@
+name: Spokeo
+slug: spokeo
+category: data-broker
+verified_date: 2026-04-14
+
+contact_methods:
+  - type: web-form
+    url: https://www.spokeo.com/optout
+    auth_required: false
+    captcha: likely
+    notes: >
+      Requires the URL of the listing to opt out. User must search their own
+      name first, copy the listing URL, then submit. Email verification link
+      sent after submission.
+  - type: email
+    address: privacy@spokeo.com
+    subject_template: "CCPA Deletion Request"
+    notes: >
+      Email-based requests may be slower and may require additional
+      verification data points. Prefer the web form.
+
+domains:
+  - spokeo.com
+  - email.spokeo.com
+
+privacy_policy_url: https://www.spokeo.com/privacy
+
+laws_applicable:
+  - ccpa
+  - gdpr
+
+supported_rights:
+  - delete
+  - do-not-sell
+  - access
+
+headquarters_country: US

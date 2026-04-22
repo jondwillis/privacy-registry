@@ -1,0 +1,52 @@
+name: Amazon
+slug: amazon
+category: ecommerce
+verified_date: 2026-04-14
+
+contact_methods:
+  - type: web-form
+    url: https://www.amazon.com/privacy/data-request
+    auth_required: true
+    captcha: unlikely
+    notes: >
+      Amazon Privacy Central. Submit requests for data access, deletion, or
+      correction. Requires logging into Amazon account.
+  - type: email
+    address: privacy-shopping@amazon.com
+    subject_template: "CCPA Privacy Rights Request"
+    notes: >
+      Use when unable to log in or for requests across multiple Amazon
+      services (AWS, Audible, Ring, Whole Foods, etc.).
+
+domains:
+  - amazon.com
+  - marketplace.amazon.com
+  - amazonses.com
+  - audible.com
+  - ring.com
+  - wholefoodsmarket.com
+
+privacy_policy_url: https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ
+
+laws_applicable:
+  - ccpa
+  - gdpr
+
+supported_rights:
+  - delete
+  - do-not-sell
+  - access
+  - portability
+  - correct
+
+known_exceptions:
+  - name: legal-obligation
+    reason: >
+      Retains order history and tax records for 7 years per IRS/state tax
+      requirements. Deletion of account does not remove these records.
+  - name: active-transaction
+    reason: >
+      Open orders, active subscriptions (Prime, AWS), or outstanding balances
+      must be resolved before account deletion.
+
+headquarters_country: US

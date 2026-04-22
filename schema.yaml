@@ -1,0 +1,101 @@
+# privacy-registry entry schema
+# =============================
+# This file documents the schema for entries in brokers/ and services/.
+# It is not itself a valid JSON Schema / OpenAPI spec — it's a reference.
+# A machine-readable schema (JSON Schema) can be generated from this later.
+
+# ---------------------------------------------------------------------------
+# REQUIRED FIELDS
+# ---------------------------------------------------------------------------
+
+name: string            # Human-readable company name (e.g., "Spokeo", "Google")
+slug: string            # kebab-case, unique across brokers + services (e.g., "spokeo")
+category: enum          # One of: data-broker | service | adtech | social | ecommerce | telecom | financial | healthcare | other
+verified_date: date     # ISO 8601 date (YYYY-MM-DD) when this entry was last confirmed
+
+contact_methods:        # At least one required
+  - type: enum          # One of: email | web-form | api | postal | phone
+    # per-type fields below
+
+# ---------------------------------------------------------------------------
+# CONTACT METHOD VARIANTS
+# ---------------------------------------------------------------------------
+
+# Email contact:
+#   - type: email
+#     address: "privacy@example.com"
+#     subject_template: "CCPA Deletion Request"  # optional suggested subject
+#     notes: "Free-form notes about quirks, e.g., 'requires zip code in body'"
+
+# Web form contact:
+#   - type: web-form
+#     url: "https://example.com/privacy-request"
+#     auth_required: false                       # does user need to log in?
+#     captcha: likely | unlikely | unknown       # affects automation feasibility
+#     notes: "..."
+
+# API contact (rare — Google Takeout, Twitter, etc.):
+#   - type: api
+#     documentation_url: "https://..."
+#     auth_type: oauth | api-key | session
+#     notes: "..."
+
+# Postal contact (required by some laws for sensitive requests):
+#   - type: postal
+#     address: |
+#       Privacy Officer
+#       Example Corp
+#       123 Main St
+#       City, ST 12345
+#     notes: "..."
+
+# ---------------------------------------------------------------------------
+# OPTIONAL FIELDS
+# ---------------------------------------------------------------------------
+
+domains:                # Sender domains for email discovery matching
+  - example.com
+  - mail.example.com
+  - newsletter.example.com
+
+privacy_policy_url: string     # Link to their privacy policy
+
+laws_applicable:               # Which privacy laws cover this company
+  - ccpa
+  - gdpr
+  - lgpd
+  - pipeda
+  - popia
+
+supported_rights:              # Which rights can be exercised here
+  - delete                     # CCPA §1798.105 / GDPR Art.17
+  - do-not-sell                # CCPA §1798.120
+  - do-not-share               # CPRA addition
+  - access                     # CCPA §1798.110 / GDPR Art.15
+  - portability                # CCPA §1798.100(d) / GDPR Art.20
+  - correct                    # CPRA §1798.106 / GDPR Art.16
+  - opt-out-automated          # CPRA §1798.185(a)(16) / GDPR Art.22
+
+known_exceptions:              # Company commonly invokes these exceptions
+  - name: legal-obligation     # §1798.105(d)(7)
+    reason: "Retains transaction history for 7 years per tax law"
+  - name: active-transaction   # §1798.105(d)(1)
+    reason: "Active subscription required for account deletion"
+
+response_time_days: integer    # Observed typical response time (may differ from statutory 45)
+
+headquarters_country: string   # ISO 3166 country code — affects jurisdiction
+
+parent_company: string         # Slug of parent if this is a subsidiary (e.g., "meta" for "instagram")
+
+aliases: [string]              # Other names the company is known by
+
+# ---------------------------------------------------------------------------
+# EVIDENCE (optional but encouraged for community review)
+# ---------------------------------------------------------------------------
+
+evidence:
+  - type: screenshot | url | observed-response
+    description: "How this entry was verified"
+    date: YYYY-MM-DD
+    # no file attachments — keep the registry as pure YAML

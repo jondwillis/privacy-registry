@@ -1,0 +1,55 @@
+name: Meta
+slug: meta
+category: social
+verified_date: 2026-04-14
+
+contact_methods:
+  - type: web-form
+    url: https://accountscenter.meta.com/
+    auth_required: true
+    captcha: unlikely
+    notes: >
+      Unified Accounts Center for Facebook, Instagram, Messenger, Threads.
+      Download your information, delete account, or manage ad preferences
+      from one place.
+  - type: web-form
+    url: https://www.facebook.com/help/contact/507739850846588
+    auth_required: false
+    captcha: likely
+    notes: >
+      Non-user privacy request form — for people who do not have an account
+      but whose data may be held (e.g., shadow profiles, contacts uploaded
+      by friends).
+
+domains:
+  - facebook.com
+  - facebookmail.com
+  - instagram.com
+  - mail.instagram.com
+  - threads.net
+  - meta.com
+  - messenger.com
+  - whatsapp.com
+
+privacy_policy_url: https://www.facebook.com/privacy/policy/
+
+laws_applicable:
+  - ccpa
+  - gdpr
+  - lgpd
+
+supported_rights:
+  - delete
+  - do-not-sell
+  - access
+  - portability
+  - correct
+
+headquarters_country: US
+
+aliases:
+  - Facebook
+  - Meta Platforms
+
+# Subsidiaries handled as separate entries so users can target specific
+# services (e.g., delete Instagram data while keeping Facebook).

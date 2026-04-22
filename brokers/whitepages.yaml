@@ -1,0 +1,32 @@
+name: Whitepages
+slug: whitepages
+category: data-broker
+verified_date: 2026-04-14
+
+contact_methods:
+  - type: web-form
+    url: https://www.whitepages.com/suppression-requests
+    auth_required: false
+    captcha: likely
+    notes: >
+      Suppression request form. Phone verification required — user receives a
+      call with a code they must enter.
+
+domains:
+  - whitepages.com
+  - email.whitepages.com
+
+privacy_policy_url: https://www.whitepages.com/privacy
+
+laws_applicable:
+  - ccpa
+
+supported_rights:
+  - delete
+  - do-not-sell
+
+aliases:
+  - White Pages
+  - WhitePages.com
+
+headquarters_country: US

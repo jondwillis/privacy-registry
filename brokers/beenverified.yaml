@@ -1,0 +1,31 @@
+name: BeenVerified
+slug: beenverified
+category: data-broker
+verified_date: 2026-04-14
+
+contact_methods:
+  - type: web-form
+    url: https://www.beenverified.com/app/optout/search
+    auth_required: false
+    captcha: likely
+    notes: >
+      User searches by name + state, selects their listing, then submits
+      email address for verification link.
+  - type: email
+    address: privacy@beenverified.com
+
+domains:
+  - beenverified.com
+
+privacy_policy_url: https://www.beenverified.com/faq/privacy-policy/
+
+laws_applicable:
+  - ccpa
+
+supported_rights:
+  - delete
+  - do-not-sell
+
+parent_company: pdl-holdings
+
+headquarters_country: US
